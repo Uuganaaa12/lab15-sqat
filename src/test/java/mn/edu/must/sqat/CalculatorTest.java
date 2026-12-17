@@ -123,4 +123,22 @@ class CalculatorTest {
     void divideOverflowThrows() {
         assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн хувь")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(1, 4), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: бутархай хувь")
+    void percentOfFraction() {
+        assertEquals(33.333, calc.percentOf(1, 3), 0.001);
+    }
+
+    @Test
+    @DisplayName("percentOf: b нь 0 үед 0")
+    void percentOfZeroBase() {
+        assertEquals(0.0, calc.percentOf(5, 0), 0.001);
+    }
 }
