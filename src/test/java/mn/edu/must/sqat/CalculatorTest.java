@@ -59,6 +59,20 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: хамгийн их ба бага тоо 1-ээр")
+    void multiplyMaxAndMinByOne() {
+        assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1));
+        assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("multiply: int-ээс хэтэрвэл алдаа")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
     @DisplayName("divide: үлдэгдэлгүй")
     void divideExact() {
         assertEquals(5, calc.divide(10, 2));
@@ -86,6 +100,27 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: 0-д хуваахад алдаа")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> calc.divide(10, 0));
+        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: хуваагдагч 0")
+    void divideZeroByNumber() {
+        assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
+    @DisplayName("divide: хамгийн их ба бага тоо 1-д")
+    void divideMaxAndMinByOne() {
+        assertEquals(Integer.MAX_VALUE, calc.divide(Integer.MAX_VALUE, 1));
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("divide: хамгийн бага тоог -1-д хуваахад алдаа")
+    void divideOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
     }
 }
